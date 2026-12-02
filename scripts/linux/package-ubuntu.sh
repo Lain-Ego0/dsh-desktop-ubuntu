@@ -52,6 +52,9 @@ npx electron-builder --linux AppImage deb \
   --config.extraMetadata.name=dsh-desktop-ubuntu \
   --config.extraMetadata.executableName=dsh-desktop-ubuntu \
   --config.extraMetadata.homepage=https://github.com/Lain-Ego0/deepseek-harness-ubuntu \
+  --config.extraMetadata.author="dsh-desktop-ubuntu contributors" \
+  --config.extraMetadata.description="DeepSeek Harness Desktop for Ubuntu — open-source agent harness by DeepSeek AI" \
+  --config.extraMetadata.desktopName=dsh-desktop-ubuntu \
   --publish never
 cd "$REPO_ROOT"
 

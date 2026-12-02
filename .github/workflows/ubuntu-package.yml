@@ -61,11 +61,15 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git remote add upstream https://github.com/deepseek-ai/deepseek-harness.git || true
           git fetch upstream master --tags || true
-          git merge upstream/master --no-edit || {
-            echo "::error::merge conflict - resolve locally then push"
-            git diff --name-only --diff-filter=U || true
-            exit 1
-          }
+          if git merge upstream/master --no-edit; then
+            echo "merge: no conflicts"
+          else
+            echo "merge: conflicts detected, attempting auto-resolution"
+            bash .github/sync/resolve-sync-conflicts.sh
+          fi
+
+      - name: Report resulting app version
+        run: node -e "console.log('apps/desktop version', require('./apps/desktop/package.json').version)"
 
       - name: Push updated master
         run: git push origin HEAD:master

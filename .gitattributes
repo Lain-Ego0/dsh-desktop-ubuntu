@@ -25,3 +25,9 @@ locales.ts dsh-review-layer=test
 snapshots/** dsh-review-layer=test
 *.i18n.yaml dsh-review-layer=test
 packages/*/*/src/types.ts dsh-review-layer=interface
+
+# This fork appends to .gitignore at the end of the file; merge both sides instead of conflicting.
+/.gitignore merge=union
+
+# Sync patches keep unified-diff blank context lines (leading space) as-is.
+.github/sync/*.patch whitespace=-blank-at-eol
